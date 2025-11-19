@@ -33,11 +33,13 @@ jobs:
         if: ${{ env.status == 'execute' }}
         name: Setup Node.js
         uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
 
       - id: setup-java
         if: ${{ env.status == 'execute' }}
         name: Setup Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v4@
         with:
           distribution: 'adopt'
           java-version: '11'
@@ -47,12 +49,12 @@ jobs:
         name: Install libraries
         run: |
           npm install -g yarn
-          yarn global add @apidevtools/swagger-cli @openapitools/openapi-generator-cli
+          yarn global add @redocly/cli @openapitools/openapi-generator-cli
 
       - id: validate-spec
         if: ${{ env.status == 'execute' }}
         name: Validate specification
         run: |
-          swagger-cli validate openapi.yaml
+          redocly lint openapi.yaml
           openapi-generator-cli validate -i ./openapi.yaml
 
